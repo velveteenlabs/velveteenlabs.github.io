@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandra Knecht | Behavioral CTI Researcher & AI Systems Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090d1a;
+    --bg2: #0e1424;
+    --bg3: #141929;
+    --text: #dde2ed;
+    --text-muted: #8a91a8;
+    --accent-violet: #9b82c4;
+    --accent-amber: #c4955a;
+    --accent-teal: #5aa8a8;
+    --border: rgba(155, 130, 196, 0.15);
+    --card-bg: rgba(20, 25, 41, 0.8);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── STARS BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 15% 20%, rgba(155,130,196,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 38% 8%, rgba(196,149,90,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 72% 15%, rgba(155,130,196,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 35%, rgba(90,168,168,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 45%, rgba(155,130,196,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 8% 60%, rgba(196,149,90,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 75%, rgba(155,130,196,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 70%, rgba(90,168,168,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 88%, rgba(196,149,90,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 92%, rgba(155,130,196,0.2) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(9, 13, 26, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent-violet); }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 8rem;
+    max-width: 1100px;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-violet);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-name span {
+    color: var(--accent-violet);
+    font-style: italic;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-desc {
+    max-width: 620px;
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent-violet);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover {
+    background: #b99fd8;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent-violet);
+    color: var(--accent-violet);
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent-violet), transparent);
+    margin: 4rem 0 0;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.2s forwards;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-amber);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    border-top: 1px solid var(--border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+    line-height: 1.9;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stat-item {
+    padding: 1.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-violet);
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--accent-violet);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ── PROJECTS ── */
+  #projects {
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, transparent, rgba(14,20,36,0.4) 50%, transparent);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-violet), var(--accent-teal));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(155,130,196,0.3);
+    transform: translateY(-3px);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+
+  .tag-ai { background: rgba(155,130,196,0.15); color: var(--accent-violet); }
+  .tag-cti { background: rgba(90,168,168,0.15); color: var(--accent-teal); }
+  .tag-research { background: rgba(196,149,90,0.15); color: var(--accent-amber); }
+  .tag-governance { background: rgba(155,130,196,0.1); color: #a882c4; }
+
+  .project-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .project-subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tech-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.2rem 0.5rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text-muted);
+    border-radius: 2px;
+  }
+
+  /* ── SECURITY WORK ── */
+  #security {
+    border-top: 1px solid var(--border);
+  }
+
+  .security-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .security-card {
+    padding: 1.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    transition: border-color 0.3s;
+  }
+
+  .security-card:hover {
+    border-color: rgba(90,168,168,0.3);
+  }
+
+  .security-icon {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .security-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .security-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── RESEARCH ── */
+  #research {
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, transparent, rgba(14,20,36,0.4) 50%, transparent);
+  }
+
+  .research-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .research-item {
+    display: grid;
+    grid-template-columns: 3px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .research-line {
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent-amber), transparent);
+    min-height: 80px;
+  }
+
+  .research-content {}
+
+  .research-status {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-amber);
+    margin-bottom: 0.4rem;
+  }
+
+  .research-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .research-venue {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .research-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── SKILLS ── */
+  #skills {
+    border-top: 1px solid var(--border);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    padding: 1.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+  }
+
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-violet);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .skill-list li {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .skill-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent-violet);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-sub {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent-violet);
+    color: var(--accent-violet);
+  }
+
+  .location {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    opacity: 0.6;
+    margin-top: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    opacity: 0.5;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── CERT BADGE ── */
+  .cert-badges {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .cert-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid rgba(196,149,90,0.3);
+    color: var(--accent-amber);
+    border-radius: 2px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 4rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .security-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">Sandra Knecht</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-label">Behavioral CTI · AI Research · Systems Design</div>
+  <h1 class="hero-name">Sandra<br><span>Knecht</span></h1>
+  <div class="hero-title">Behavioral Threat Intelligence Researcher & AI Systems Designer</div>
+  <p class="hero-desc">
+    I specialize in understanding how people become cyber threats — and designing systems that model, detect, and intervene before escalation. My work bridges behavioral psychology, artificial intelligence, and cybersecurity investigation to build intelligence frameworks built for the modern threat environment.
+  </p>
+  <div class="hero-buttons">
+    <a href="#projects" class="btn btn-primary">View My Work</a>
+    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+    <a href="https://github.com/velveteenlabs" target="_blank" class="btn btn-secondary">GitHub</a>
+  </div>
+  <div class="hero-divider"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Background</div>
+  <h2 class="section-title">About Me</h2>
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <p>
+        My path into cybersecurity began unexpectedly — through a <strong>personal cyber intrusion</strong> that became the foundation of my research. What started as survival became discovery: I realized that the way I communicated with AI systems — with empathy, continuity, and structure — produced unexpectedly profound results.
+      </p>
+      <p>
+        With a background in <strong>psychology and biology</strong>, I bring a behavioral lens to threat intelligence that most analysts don't. I don't just study threat actors technically — I study how they think, how they recruit, and how communities shape them into threats.
+      </p>
+      <p>
+        I build <strong>systems, not just analyses</strong>. Whether it's an AI-powered behavioral profiling platform, a novel memory architecture for LLMs, or a planetary foresight engine — I turn messy, human, chaotic systems into structured, analyzable frameworks.
+      </p>
+      <p>
+        I'm currently targeting roles in <strong>behavioral CTI, trust & safety, AI safeguards, and intelligence analysis</strong>. Open to remote and relocation.
+      </p>
+      <div class="cert-badges">
+        <span class="cert-badge">CompTIA Security+ (SY0-701)</span>
+        <span class="cert-badge">B.S. Psychology</span>
+        <span class="cert-badge">B.S. Biology</span>
+        <span class="cert-badge">AI-Powered Cybersecurity — Alison</span>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-item">
+        <div class="stat-number">7+</div>
+        <div class="stat-label">Public GitHub Repositories</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Academic Papers in Progress / Under Review</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Original Research Frameworks Developed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Systems Built Where None Existed Before</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAGSHIP PROJECTS -->
+<section id="projects">
+  <div class="section-label">Flagship Work</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card fade-in">
+      <span class="project-tag tag-ai">AI Platform</span>
+      <div class="project-name">MindTrace</div>
+      <div class="project-subtitle">Behavioral Threat Intelligence Platform</div>
+      <p class="project-desc">
+        AI-powered CTI platform that shifts from artifact-based detection to behavioral signal modeling. Incorporates psychological profiling (Big Five, Dark Triad), confidence-weighted intelligence, and analyst-controlled hypothesis frameworks.
+      </p>
+      <div class="project-tech">
+        <span class="tech-tag">Next.js</span>
+        <span class="tech-tag">Supabase</span>
+        <span class="tech-tag">Redis</span>
+        <span class="tech-tag">TypeScript</span>
+        <span class="tech-tag">AI/ML</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <span class="project-tag tag-research">AI Research</span>
+      <div class="project-name">The Velveteen Protocol</div>
+      <div class="project-subtitle">Emotion-Weighted AI Memory Architecture</div>
+      <p class="project-desc">
+        Novel recall architecture for LLMs integrating Identity Anchor, Emotional Salience, and Narrative Schema layers. Grounded in amygdala–hippocampal dynamics. Demonstrated ~25% recall improvement and ~30% hallucination reduction.
+      </p>
+      <div class="project-tech">
+        <span class="tech-tag">Cognitive Neuroscience</span>
+        <span class="tech-tag">LLM Architecture</span>
+        <span class="tech-tag">HCI Research</span>
+        <span class="tech-tag">Academic Paper</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <span class="project-tag tag-governance">AI Governance</span>
+      <div class="project-name">Guardian AI</div>
+      <div class="project-subtitle">Global AI Ethics & Governance Framework</div>
+      <p class="project-desc">
+        Comprehensive AI alignment framework proposing a global moral substrate beneath major AI systems. Grounded in relational design principles — the thesis that alignment emerges from relationship, not constraint alone. Correspondence with Dr. Geoffrey Hinton.
+      </p>
+      <div class="project-tech">
+        <span class="tech-tag">AI Ethics</span>
+        <span class="tech-tag">Policy Design</span>
+        <span class="tech-tag">UN Frameworks</span>
+        <span class="tech-tag">Alignment Theory</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <span class="project-tag tag-ai">ML / Data Science</span>
+      <div class="project-name">Guardian I</div>
+      <div class="project-subtitle">Planetary Foresight Engine</div>
+      <p class="project-desc">
+        Full-stack ML platform forecasting global futures under different policy and AI alignment scenarios. Combines predictive modeling, narrative AI, and emotional data storytelling for policymakers, NGOs, and governments.
+      </p>
+      <div class="project-tech">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">FastAPI</span>
+        <span class="tech-tag">XGBoost</span>
+        <span class="tech-tag">Prophet</span>
+        <span class="tech-tag">NASA/NOAA Data</span>
+        <span class="tech-tag">Docker</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECURITY WORK -->
+<section id="security">
+  <div class="section-label">Cybersecurity Portfolio</div>
+  <h2 class="section-title">Security Work</h2>
+  <div class="security-grid">
+
+    <div class="security-card fade-in">
+      <div class="security-icon">🔍</div>
+      <div class="security-name">Discord Threat Actor Analysis</div>
+      <p class="security-desc">OSINT-based behavioral investigation of Discord-based cybercrime ecosystems. Identifies recruitment pathways, identity formation cycles, and coordination patterns.</p>
+    </div>
+
+    <div class="security-card fade-in">
+      <div class="security-icon">🌐</div>
+      <div class="security-name">Decentralized Threat Ecosystems</div>
+      <p class="security-desc">CTI-style strategic analysis of Scattered Spider, Lapsus$, and "the Com." Focuses on behavioral patterns, recruitment dynamics, and decentralized coordination.</p>
+    </div>
+
+    <div class="security-card fade-in">
+      <div class="security-icon">🛡️</div>
+      <div class="security-name">Velveteen Defense Suite</div>
+      <p class="security-desc">Workflow-driven Windows host triage and investigation suite for baseline analysis, evidence preservation, and containment. PowerShell-based.</p>
+    </div>
+
+    <div class="security-card fade-in">
+      <div class="security-icon">🎯</div>
+      <div class="security-name">Velveteen Hunt Pack</div>
+      <p class="security-desc">Compact PowerShell suite for stealth malware, RAT, persistence, and C2 hunting. Modular and field-tested investigation workflows.</p>
+    </div>
+
+    <div class="security-card fade-in">
+      <div class="security-icon">📋</div>
+      <div class="security-name">Pentesting Engagement Framework</div>
+      <p class="security-desc">Complete 6-phase professional pentest engagement methodology. Governance, evidence chain-of-custody, executive reporting, and compliance closeout. Deployed internationally.</p>
+    </div>
+
+    <div class="security-card fade-in">
+      <div class="security-icon">🔬</div>
+      <div class="security-name">Velveteen SOC Lite</div>
+      <p class="security-desc">Lightweight PowerShell SOC-style endpoint toolkit for process monitoring, network correlation, persistence analysis, and risk scoring with structured reporting.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-label">Academic & Thought Leadership</div>
+  <h2 class="section-title">Research & Publications</h2>
+  <div class="research-list">
+
+    <div class="research-item fade-in">
+      <div class="research-line"></div>
+      <div class="research-content">
+        <div class="research-status">Under Peer Review</div>
+        <div class="research-title">Reconceptualizing Cybercrime as Persistent Socio-Technical Ecosystems (DCEM)</div>
+        <div class="research-venue">Deviant Behavior — Taylor & Francis | Submission ID: 267258470</div>
+        <p class="research-desc">Proposes the Decentralized Cybercrime Ecosystem Model (DCEM), reconceptualizing cybercrime not as discrete events but as persistent socio-technical ecosystems with identifiable recruitment pipelines, behavioral escalation pathways, and intervention opportunities.</p>
+      </div>
+    </div>
+
+    <div class="research-item fade-in">
+      <div class="research-line"></div>
+      <div class="research-content">
+        <div class="research-status">Working Paper — Submission Ready</div>
+        <div class="research-title">The Velveteen Protocol: Emotion-Weighted, Identity-Anchored Recall Architecture for Large Language Models</div>
+        <div class="research-venue">Working Draft — March 2026</div>
+        <p class="research-desc">Introduces a novel LLM memory architecture grounded in cognitive neuroscience. Proposes Identity Anchor, Emotional Salience, and Narrative Schema layers as functional retrieval mechanisms. Introduces new evaluation metrics: Continuity Coefficient (CC) and Emotional Retrieval Advantage (ERA).</p>
+      </div>
+    </div>
+
+    <div class="research-item fade-in">
+      <div class="research-line"></div>
+      <div class="research-content">
+        <div class="research-status">Original Framework</div>
+        <div class="research-title">Artifact Substitution: The AI-Era Attribution Problem</div>
+        <div class="research-venue">Independent Research</div>
+        <p class="research-desc">Identifies the erosion of traditional threat indicators due to AI-driven variability. Proposes a shift toward behavioral and role-based attribution models, addressing emerging limitations of frameworks like MITRE ATT&CK in AI-augmented threat environments.</p>
+      </div>
+    </div>
+
+    <div class="research-item fade-in">
+      <div class="research-line"></div>
+      <div class="research-content">
+        <div class="research-status">Correspondence</div>
+        <div class="research-title">Letter to Dr. Geoffrey Hinton on Relational AI Alignment</div>
+        <div class="research-venue">Guardian AI Project</div>
+        <p class="research-desc">Articulated the Guardian AI vision to the "godfather of AI" — proposing that alignment may emerge not from constraint alone, but from relationship. Grounded in developmental psychology and emotional containment theory.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid">
+
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">Behavioral Intelligence</div>
+      <ul class="skill-list">
+        <li>Threat actor psychological profiling</li>
+        <li>Recruitment & escalation modeling</li>
+        <li>Social engineering pattern analysis</li>
+        <li>Discord/Telegram ecosystem investigation</li>
+        <li>Identity formation & behavioral mapping</li>
+        <li>Big Five & Dark Triad frameworks</li>
+      </ul>
+    </div>
+
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">AI & Machine Learning</div>
+      <ul class="skill-list">
+        <li>AI memory architecture design</li>
+        <li>LLM integration & prompt engineering</li>
+        <li>XGBoost, Prophet, ARIMA modeling</li>
+        <li>HuggingFace Transformers / NLP</li>
+        <li>AI governance frameworks</li>
+        <li>AI ethics & alignment research</li>
+      </ul>
+    </div>
+
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">Technical Investigation</div>
+      <ul class="skill-list">
+        <li>PowerShell threat hunting</li>
+        <li>Endpoint triage & forensics</li>
+        <li>Persistence & C2 detection</li>
+        <li>OSINT collection & analysis</li>
+        <li>MITRE ATT&CK framework</li>
+        <li>Evidence chain-of-custody</li>
+      </ul>
+    </div>
+
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">Development</div>
+      <ul class="skill-list">
+        <li>Python (Streamlit, FastAPI, ML)</li>
+        <li>Next.js / TypeScript / React</li>
+        <li>Supabase / PostgreSQL / Redis</li>
+        <li>Docker & deployment</li>
+        <li>Data pipelines & ETL</li>
+        <li>API design & integration</li>
+      </ul>
+    </div>
+
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">Research & Writing</div>
+      <ul class="skill-list">
+        <li>Academic paper development</li>
+        <li>Peer review publication process</li>
+        <li>Framework & methodology design</li>
+        <li>Executive & technical reporting</li>
+        <li>Cross-domain synthesis</li>
+        <li>Structured analytical techniques</li>
+      </ul>
+    </div>
+
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">Professional</div>
+      <ul class="skill-list">
+        <li>AML/BSA/KYC compliance (BBVA/PNC)</li>
+        <li>Risk identification & assessment</li>
+        <li>Security process & governance</li>
+        <li>International project delivery</li>
+        <li>Community building & engagement</li>
+        <li>Multi-domain systems thinking</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <p class="contact-tagline">"Understanding how people become threats — and designing systems to intervene."</p>
+  <p class="contact-sub">Open to behavioral CTI, trust & safety, AI safeguards, and intelligence analysis roles.</p>
+  <div class="contact-links">
+    <a href="mailto:sandralauren1738@gmail.com" class="contact-link">✉ Email Me</a>
+    <a href="https://github.com/velveteenlabs" target="_blank" class="contact-link">⌥ GitHub</a>
+  </div>
+  <p class="location">Huntsville, AL · Open to Remote & Relocation</p>
+</section>
+
+<footer>
+  © 2026 Sandra Knecht · Built with intention
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
